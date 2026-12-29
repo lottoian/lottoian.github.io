@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!--
+  편집 안내
+  1. 언어: class="en"은 영어 화면, class="ko"는 한국어 화면에만 보인다. 둘 다 없는 내용은 항상 보인다.
+  2. 타임라인: 상단 차트는 아래 항목의 data-* 값으로 자동으로 그려진다. 차트를 따로 고칠 필요가 없다.
+       기간 항목  data-lane="education | experience | project"
+                 data-from="2026-02" data-to="2026-08" (진행 중이면 data-to="now")
+                 data-en / data-ko = 차트에 쓰는 짧은 이름
+       논문 항목  data-lane="paper" data-from="2026-09"
+  3. 논문 추가: 비슷한 <li>를 복사해 id(J5, C7 ...)와 안의 번호표, 내용을 바꾼다.
+  4. 첫 화면의 편수는 아래 목록을 세어 자동으로 맞춰진다. 최우수논문상은 data-award="best-paper"가 있는 항목만 센다.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ko="이승민 | 디지털 포렌식, AI 보안">Seungmin Lee | Digital Forensics and AI for Security</title>
+<meta name="description" content="Seungmin Lee (이승민), M.S. student at the Digital Forensic Research Center, Korea University. Digital forensics, AI for security, and AI forensics.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Seungmin Lee (이승민)">
+<meta property="og:description" content="M.S. student at the Digital Forensic Research Center, Korea University. Digital forensics, AI for security, and AI forensics.">
+<meta name="theme-color" content="#dce7f7">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/wanted-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // 화면이 그려지기 전에 언어를 정한다: 주소의 ?lang= > 지난번 선택 > 영어
+  (function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    try { lang = lang || localStorage.getItem('lang'); } catch (e) { /* 저장소 차단 시 기본값 */ }
+    if (lang === 'ko') document.documentElement.lang = 'ko';
+  })();
+</script>
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+
+<!-- 아이콘 모음. Bootstrap Icons 1.13.2 (MIT, © 2019-2024 The Bootstrap Authors), ORCID는 Simple Icons 16.42.0 (CC0 1.0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-mail" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></symbol>
+  <symbol id="icon-linkedin" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></symbol>
+  <symbol id="icon-orcid" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></symbol>
+  <symbol id="icon-blog" viewBox="0 0 16 16"><path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.5.5 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11z"/></symbol>
+  <symbol id="icon-award" viewBox="0 0 16 16"><path d="m8 0 1.669.864 1.858.282.842 1.68 1.337 1.32L13.4 6l.306 1.854-1.337 1.32-.842 1.68-1.858.282L8 12l-1.669-.864-1.858-.282-.842-1.68-1.337-1.32L2.6 6l-.306-1.854 1.337-1.32.842-1.68L6.331.864z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/></symbol>
+</svg>
+
+<a class="skip" href="#research"><span class="en">Skip to content</span><span class="ko">본문으로 건너뛰기</span></a>
+
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#research"><span class="en">Research</span><span class="ko">연구 분야</span></a>
+      <a href="#publications"><span class="en">Publications</span><span class="ko">논문</span></a>
+      <a href="#patents"><span class="en">Patents</span><span class="ko">특허</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ko">경력</span></a>
+      <a href="#education"><span class="en">Education</span><span class="ko">학력</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="ko">프로젝트</span></a>
+      <a href="#awards"><span class="en">Awards</span><span class="ko">수상</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="ko">기술</span></a>
+    </nav>
+    <button type="button" id="lang"><span class="en" lang="ko">한국어</span><span class="ko" lang="en">English</span></button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-label="Seungmin Lee (이승민)">
+  <div class="wrap">
+    <div class="intro">
+      <h1>
+        <span class="en">Seungmin Lee <small lang="ko">이승민</small></span>
+        <span class="ko">이승민 <small lang="en">Seungmin Lee</small></span>
+      </h1>
+      <p class="role">
+        <span class="en">M.S. student at the Digital Forensic Research Center (DFRC), Korea University</span>
+        <span class="ko">고려대학교 정보보호대학원 석사과정, 디지털포렌식연구센터(DFRC)</span>
+      </p>
+      <p class="about">
+        <span class="en">I research digital forensics and AI for security. My work covers Android malware detection under concept drift, evidence from in-vehicle infotainment systems, and prompt logging for <span class="nb">on-premises</span> LLMs.</span>
+        <span class="ko">디지털 포렌식과 AI 기반 보안을 연구합니다. 개념 변화에 강인한 Android 악성 앱 탐지, 차량 인포테인먼트 시스템의 증거 분석, 온프레미스 LLM의 프롬프트 로깅을 다룹니다.</span>
+      </p>
+      <ul class="links">
+        <li><a href="mailto:dfrcwanyi@korea.ac.kr"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>dfrcwanyi@korea.ac.kr</a></li>
+        <li><a href="tel:+821065749080"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span class="en">+82 10-6574-9080</span><span class="ko">010-6574-9080</span></a></li>
+        <li><a href="https://www.linkedin.com/in/%EC%8A%B9%EB%AF%BC-%EC%9D%B4-41b42637b/"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a></li>
+        <li><a href="https://orcid.org/0009-0008-2547-8410"><svg class="icon" aria-hidden="true"><use href="#icon-orcid"/></svg>ORCID</a></li>
+        <li><a href="https://wanyibus.tistory.com/"><svg class="icon" aria-hidden="true"><use href="#icon-blog"/></svg><span class="en">Blog</span><span class="ko">블로그</span></a></li>
+      </ul>
+    </div>
+    <div class="portrait">
+      <!-- 사진의 어깨선을 이어 그린 도형. 아래 남색 패널과 셔츠를 연결한다 -->
+      <svg viewBox="-60 0 890 798" aria-hidden="true"><path d="M-50 798C-38 778-20 761 0 746L20 732 40 722 80 707 120 691 150 679V798ZM600 798V675L640 687 680 701 720 714 740 722C770 734 800 760 822 798Z"/></svg>
+      <img src="assets/img/portrait.webp" width="750" height="798" alt="Seungmin Lee (이승민)">
+    </div>
+  </div>
+</section>
+
+<!-- 실적 요약의 숫자는 assets/main.js가 아래 목록을 세어 맞추고, 그 밑에 타임라인을 그려 넣는다 -->
+<section class="timeline" id="timeline">
+  <ul class="record wrap">
+    <li><a href="#publications"><span class="tag">J</span><span class="en"><b data-count=".item[id^=J]">4</b> journal papers</span><span class="ko">학술지 논문 <b data-count=".item[id^=J]">4</b>편</span></a></li>
+    <li><a href="#publications"><span class="tag">C</span><span class="en"><b data-count=".item[id^=C]">6</b> conference papers</span><span class="ko">학술대회 논문 <b data-count=".item[id^=C]">6</b>편</span></a></li>
+    <li><a href="#patents"><span class="tag">P</span><span class="en"><b data-count=".item[id^=P]">4</b> patent applications</span><span class="ko">특허 출원 <b data-count=".item[id^=P]">4</b>건</span></a></li>
+    <li><a href="#awards"><svg class="icon" aria-hidden="true"><use href="#icon-award"/></svg><span class="en"><b data-count="[data-award=best-paper]">2</b> best paper awards</span><span class="ko">최우수논문상 <b data-count="[data-award=best-paper]">2</b>회</span></a></li>
+  </ul>
+</section>
+
+<div class="wrap">
+
+<section class="block" id="research">
+  <h2><span class="en">Research</span><span class="ko">연구 분야</span></h2>
+  <ul class="list">
+    <li class="item">
+      <h3><span class="en">Digital forensics</span><span class="ko">디지털 포렌식</span></h3>
+      <p>
+        <span class="en">Analyzing logs and file fragments from in-vehicle infotainment (IVI) systems, and preserving Android logs against anti-forensics.</span>
+        <span class="ko">차량 인포테인먼트(IVI) 시스템의 로그와 파일 파편을 분석하고, 안티포렌식에 맞서 Android 로그를 보존하는 방법을 연구합니다.</span>
+      </p>
+      <p class="refs"><a class="tag" href="#J4">J4</a> <a class="tag" href="#C3">C3</a> <a class="tag" href="#P1">P1</a> <a class="tag" href="#P3">P3</a></p>
+    </li>
+    <li class="item">
+      <h3><span class="en">AI for security</span><span class="ko">AI 기반 보안</span></h3>
+      <p>
+        <span class="en">Detecting Android malware with clustering and supervised learning in ways that hold up under concept drift.</span>
+        <span class="ko">군집화와 지도 학습을 결합해 개념 변화(concept <span class="nb">drift)에</span> 강인한 Android 악성 앱 탐지 기법을 연구합니다.</span>
+      </p>
+      <p class="refs"><a class="tag" href="#J1">J1</a> <a class="tag" href="#J2">J2</a> <a class="tag" href="#J3">J3</a> <a class="tag" href="#C1">C1</a> <a class="tag" href="#C2">C2</a> <a class="tag" href="#C4">C4</a> <a class="tag" href="#C5">C5</a> <a class="tag" href="#P2">P2</a> <a class="tag" href="#P4">P4</a></p>
+    </li>
+    <li class="item">
+      <h3><span class="en">AI forensics</span><span class="ko">AI 포렌식</span></h3>
+      <p>
+        <span class="en">Testing whether sparse autoencoder features can be logged to collect prompts selectively from <span class="nb">on-premises</span> LLMs.</span>
+        <span class="ko">온프레미스 LLM에서 프롬프트를 선별 수집하기 위해 sparse autoencoder feature를 로깅하는 방식의 가능성을 검토합니다.</span>
+      </p>
+      <p class="refs"><a class="tag" href="#C6">C6</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="publications">
+  <h2><span class="en">Publications</span><span class="ko">논문</span></h2>
+  <div>
+    <h3 class="group"><span class="en">International journals (SCIE/ESCI)</span><span class="ko">국제 학술지 (SCIE/ESCI)</span></h3>
+    <ul class="list">
+      <li class="item" id="J4" data-lane="paper" data-from="2026-09">
+        <span class="tag">J4</span>
+        <p class="title" lang="en">AEGIS: A Robust Log Preservation and Anti-Forensics Resilient Framework for Android Digital Investigation</p>
+        <p class="when"><span class="en">Sep 2026</span><span class="ko">2026.09</span></p>
+        <p lang="en">Minhyuk Cho, <b>Seungmin Lee</b>, Sungwon Jeong, Seong-je Cho, Minkyu Park</p>
+        <p lang="en"><cite>Forensic Science International: Digital Investigation</cite>, vol.&nbsp;58, 302176</p>
+        <p><a href="https://doi.org/10.1016/j.fsidi.2026.302176">doi.org/10.1016/j.fsidi.2026.302176</a></p>
+      </li>
+      <li class="item" id="J3" data-lane="paper" data-from="2026-03">
+        <span class="tag">J3</span>
+        <p class="title" lang="en">SCAN: Structural Clustering with Adaptive Thresholds for Intelligent and Robust Android Malware Detection under Concept Drift</p>
+        <p class="when"><span class="en">Mar 2026</span><span class="ko">2026.03</span></p>
+        <p lang="en">Kyoungmin Roh*, <b>Seungmin Lee</b>*, Seong-je Cho, Youngsup Hwang, Dongjae Kim</p>
+        <p class="note"><span class="en">* Co-first authors</span><span class="ko">* 공동 제1저자</span></p>
+        <p lang="en"><cite>Computer Modeling in Engineering &amp; Sciences (CMES)</cite>, vol.&nbsp;146, no.&nbsp;3, art.&nbsp;41</p>
+        <p><a href="https://doi.org/10.32604/cmes.2026.074936">doi.org/10.32604/cmes.2026.074936</a></p>
+      </li>
+      <li class="item">
+        <span class="tag open" aria-hidden="true"></span>
+        <p class="title" lang="en">Digital Forensic Analysis of <span class="nb">In-Vehicle</span> Infotainment System Logs with <span class="nb">De-identified</span> and Encoded Data</p>
+        <p class="when"><span class="flag"><span class="en">Under review</span><span class="ko">심사 중</span></span></p>
+        <p lang="en">Sunjae Kim, <b>Seungmin Lee</b>, Minkyu Park, Sangchul Han, Seong-je Cho</p>
+        <p lang="en"><cite>IEEE Transactions on Intelligent Vehicles</cite></p>
+      </li>
+    </ul>
+
+    <h3 class="group"><span class="en">Domestic journals</span><span class="ko">국내 학술지</span></h3>
+    <ul class="list">
+      <li class="item" id="J2" data-lane="paper" data-from="2026-01">
+        <span class="tag">J2</span>
+        <p class="title"><span class="en">Concept Drift-Resilient Android Malware Detection via API Co-occurrence Graphs and Louvain Communities</span><span class="ko">API 동시 출현 그래프와 Louvain 커뮤니티 기반의 개념 변화 대응 안드로이드 악성 앱 탐지</span></p>
+        <p class="when"><span class="en">Jan 2026</span><span class="ko">2026.01</span></p>
+        <p><span class="en">Kyoungmin Roh, <b>Seungmin Lee</b>, Seokhyun Ahn, Seong-je Cho</span><span class="ko">노경민, <b>이승민</b>, 안석현, 조성제</span></p>
+        <p><span class="en"><cite>KIISE Transactions on Computing Practices</cite>, vol.&nbsp;32, no.&nbsp;1, pp.&nbsp;39–44</span><span class="ko"><cite>정보과학회 컴퓨팅의 실제 논문지</cite>, 32권 1호, 39–44쪽</span></p>
+        <p><a href="https://doi.org/10.5626/KTCP.2025.32.1.39">doi.org/10.5626/KTCP.2025.32.1.39</a></p>
+      </li>
+      <li class="item" id="J1" data-lane="paper" data-from="2025-05">
+        <span class="tag">J1</span>
+        <p class="title"><span class="en">An Android Malware Detection Technique Using Gaussian Mixture Model Clustering</span><span class="ko">가우시안 혼합 모델 군집화를 적용한 안드로이드 악성 앱 탐지 기법</span></p>
+        <p class="when"><span class="en">May 2025</span><span class="ko">2025.05</span></p>
+        <p><span class="en"><b>Seungmin Lee</b>, Seokhyun Ahn, Seong-je Cho, Dongjae Kim, Youngsup Hwang</span><span class="ko"><b>이승민</b>, 안석현, 조성제, 김동재, 황영섭</span></p>
+        <p><span class="en"><cite>The Transactions of the Korea Information Processing Society</cite>, vol.&nbsp;14, no.&nbsp;5, pp.&nbsp;352–362</span><span class="ko"><cite>정보처리학회 논문지</cite>, 14권 5호, 352–362쪽</span></p>
+        <p><a href="https://doi.org/10.3745/TKIPS.2025.14.5.352">doi.org/10.3745/TKIPS.2025.14.5.352</a></p>
+      </li>
+    </ul>
+
+    <h3 class="group"><span class="en">Conferences</span><span class="ko">학술대회</span></h3>
+    <ul class="list">
+      <li class="item" id="C6" data-lane="paper" data-from="2026-11">
+        <span class="tag">C6</span>
+        <p class="title" lang="en">On the Feasibility of Sparse Autoencoder Feature Logging for Selective Prompt Collection in <span class="nb">On-Premises</span> LLMs</p>
+        <p class="when"><span class="en">Nov 2026</span><span class="ko">2026.11</span></p>
+        <p lang="en"><b>Seungmin Lee</b>, Sueun Jung, Jungheum Park</p>
+        <p><span class="en"><cite>Korea Digital Forensics Society</cite>, Seoul, Korea. Oral</span><span class="ko"><cite>한국디지털포렌식학회</cite>, 서울. 구두 발표</span></p>
+      </li>
+      <li class="item" id="C5" data-lane="paper" data-from="2026-03">
+        <span class="tag">C5</span>
+        <p class="title" lang="en">ALARM: An Adaptive Android Malware Detection Framework with <span class="nb">Leiden-based</span> Clustering and Mixture-of-Experts Classification</p>
+        <p class="when"><span class="en">Mar 2026</span><span class="ko">2026.03</span></p>
+        <p lang="en">Kyoungmin Roh, <b>Seungmin Lee</b>, Seong-je Cho, Youngsup Hwang</p>
+        <p><span class="en"><cite>The 41st ACM/SIGAPP Symposium on Applied Computing (SAC ’26)</cite>, Thessaloniki, Greece, pp.&nbsp;1283–1290. Oral</span><span class="ko"><cite lang="en">The 41st ACM/SIGAPP Symposium on Applied Computing (SAC ’26)</cite>, 그리스 테살로니키, 1283–1290쪽. 구두 발표</span></p>
+        <p><a href="https://doi.org/10.1145/3748522.3779797">doi.org/10.1145/3748522.3779797</a></p>
+      </li>
+      <li class="item" id="C4" data-lane="paper" data-from="2025-08">
+        <span class="tag">C4</span>
+        <p class="title"><span class="en">Android Malware Detection using Co-occurrence Graphs of APIs and Louvain Method for Community Detection</span><span class="ko">API들의 동시 출현 그래프와 커뮤니티 구성용 Louvain 방법을 활용한 안드로이드 악성 앱 탐지</span></p>
+        <p class="when"><span class="en">Aug 2025</span><span class="ko">2025.08</span></p>
+        <p><span class="en">Kyoungmin Roh, <b>Seungmin Lee</b>, Yudam Kim, Seokhyun Ahn, Seong-je Cho</span><span class="ko">노경민, <b>이승민</b>, 김유담, 안석현, 조성제</span></p>
+        <p><span class="en"><cite>2025 Workshop on Dependable and Secure Computing (WDSC)</cite>, Jeju, Korea. Oral</span><span class="ko"><cite>2025 한국정보과학회 정보보안 및 고신뢰컴퓨팅 하계워크샵(WDSC)</cite>, 제주. 구두 발표</span></p>
+        <p><span class="flag"><span class="en">Best Paper Award</span><span class="ko">최우수논문상</span></span></p>
+      </li>
+      <li class="item" id="C3" data-lane="paper" data-from="2025-08">
+        <span class="tag">C3</span>
+        <p class="title"><span class="en">Classifying File Fragment Types for IVI System Forensics</span><span class="ko">IVI 시스템 포렌식을 위한 파일 파편 유형 분류</span></p>
+        <p class="when"><span class="en">Aug 2025</span><span class="ko">2025.08</span></p>
+        <p><span class="en"><b>Seungmin Lee</b>, Kyoungmin Roh, Jeehun Jung, Suhyeon Park, Seong-je Cho</span><span class="ko"><b>이승민</b>, 노경민, 정지헌, 박수현, 조성제</span></p>
+        <p><span class="en"><cite>2025 Workshop on Dependable and Secure Computing (WDSC)</cite>, Jeju, Korea. Oral</span><span class="ko"><cite>2025 한국정보과학회 정보보안 및 고신뢰컴퓨팅 하계워크샵(WDSC)</cite>, 제주. 구두 발표</span></p>
+      </li>
+      <li class="item" id="C2" data-lane="paper" data-from="2024-08">
+        <span class="tag">C2</span>
+        <p class="title"><span class="en">A Hierarchical Clustering Hybrid Model for the Sustainability of Android Malicious Application Detection</span><span class="ko">계층적 클러스터링 하이브리드 모델의 활용을 통한 지속가능한 안드로이드 악성 앱 탐지 기법</span></p>
+        <p class="when"><span class="en">Aug 2024</span><span class="ko">2024.08</span></p>
+        <p><span class="en"><b>Seungmin Lee</b>, Seokhyun Ahn, Seong-je Cho, Dongjae Kim, Youngsup Hwang</span><span class="ko"><b>이승민</b>, 안석현, 조성제, 김동재, 황영섭</span></p>
+        <p><span class="en"><cite>2024 Workshop on Dependable and Secure Computing (WDSC)</cite>, Jeju, Korea. Oral</span><span class="ko"><cite>2024 한국정보과학회 정보보안 및 고신뢰컴퓨팅 하계워크샵(WDSC)</cite>, 제주. 구두 발표</span></p>
+        <p><span class="flag"><span class="en">Best Paper Award</span><span class="ko">최우수논문상</span></span></p>
+      </li>
+      <li class="item" id="C1" data-lane="paper" data-from="2024-06">
+        <span class="tag">C1</span>
+        <p class="title"><span class="en">Analysis of Changes in Characteristics of Android Apps Using System Calls</span><span class="ko">시스템 콜을 이용한 안드로이드 앱의 특성 변화 분석</span></p>
+        <p class="when"><span class="en">Jun 2024</span><span class="ko">2024.06</span></p>
+        <p><span class="en">Chansu Lim, <b>Seungmin Lee</b>, Seongwon Jeong, Seong-je Cho</span><span class="ko">임찬수, <b>이승민</b>, 정성원, 조성제</span></p>
+        <p><span class="en"><cite>Korea Computer Congress (KCC 2024)</cite>, Jeju, Korea. Poster</span><span class="ko"><cite>2024 한국컴퓨터종합학술대회(KCC 2024)</cite>, 제주. 포스터 발표</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="patents">
+  <h2><span class="en">Patent applications</span><span class="ko">특허 출원</span></h2>
+  <ul class="list">
+    <li class="item" id="P4">
+      <span class="tag">P4</span>
+      <p class="title"><span class="en">Method for Detecting Malicious Application and Apparatus Thereof</span><span class="ko">악성 애플리케이션의 탐지 방법 및 장치</span></p>
+      <p class="when">2026</p>
+      <p><span class="en">Kyoungmin Roh, Seong-je Cho, Dongjae Kim, Seokhyun Ahn, <b>Seungmin Lee</b>, Youngsup Hwang</span><span class="ko">노경민, 조성제, 김동재, 안석현, <b>이승민</b>, 황영섭</span></p>
+      <p><span class="en">Korean application no.&nbsp;10-2026-0230756</span><span class="ko">출원번호 10-2026-0230756</span></p>
+    </li>
+    <li class="item" id="P3">
+      <span class="tag">P3</span>
+      <p class="title" lang="en">Method for Visual Restoration of Damaged JPEG Files Using a Language Model</p>
+      <p class="when">2026</p>
+      <p lang="en">Jungheum Park, Sueun Jung, <b>Seungmin Lee</b>, Hyeonwoo Kang</p>
+      <p><span class="en">Korean application no.&nbsp;10-2026-0177121</span><span class="ko">출원번호 10-2026-0177121</span></p>
+    </li>
+    <li class="item" id="P2">
+      <span class="tag">P2</span>
+      <p class="title"><span class="en">Malware Detection Technique Using Clustering and Supervised Learning</span><span class="ko">개념 변화에 강인한 악성 애플리케이션 탐지 방법 및 장치</span></p>
+      <p class="when">2025</p>
+      <p><span class="en"><b>Seungmin Lee</b>, Kyoungmin Roh, Seong-je Cho</span><span class="ko"><b>이승민</b>, 노경민, 조성제</span></p>
+      <p><span class="en">Korean application no.&nbsp;10-2025-0098855</span><span class="ko">출원번호 10-2025-0098855</span></p>
+    </li>
+    <li class="item" id="P1">
+      <span class="tag">P1</span>
+      <p class="title"><span class="en">Apparatus and Method for Collecting and Storing Event Data from Mobile Device</span><span class="ko">모바일 장치에서 발생한 이벤트 데이터를 수집하고 저장하는 장치 및 방법</span></p>
+      <p class="when">2025</p>
+      <p><span class="en">Minhyuk Cho, <b>Seungmin Lee</b>, Seongwon Jeong, Seong-je Cho</span><span class="ko">조민혁, <b>이승민</b>, 정성원, 조성제</span></p>
+      <p><span class="en">Korean application no.&nbsp;10-2025-0067605</span><span class="ko">출원번호 10-2025-0067605</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="experience">
+  <h2><span class="en">Experience</span><span class="ko">경력</span></h2>
+  <ul class="list">
+    <li class="item" id="dfrc" data-lane="experience" data-from="2026-02" data-to="now" data-en="DFRC, researcher" data-ko="DFRC 연구원">
+      <h3 class="title"><span class="en">Digital Forensic Research Center (DFRC), Korea University</span><span class="ko">고려대학교 디지털포렌식연구센터(DFRC)</span></h3>
+      <p class="when"><span class="en">Feb 2026 – present</span><span class="ko">2026.02 – 현재</span></p>
+      <p><span class="en">Researcher, M.S. student</span><span class="ko">연구원, 석사과정</span></p>
+    </li>
+    <li class="item" id="mobius" data-lane="experience" data-from="2025-09" data-to="2026-01" data-en="MOBIUS Bootcamp" data-ko="모비우스 부트캠프">
+      <h3 class="title"><span class="en">MOBIUS Bootcamp, 1st cohort</span><span class="ko">모비우스 부트캠프 1기</span></h3>
+      <p class="when"><span class="en">Sep 2025 – Jan 2026</span><span class="ko">2025.09 – 2026.01</span></p>
+      <p><span class="en">Hyundai Mobis</span><span class="ko">현대모비스</span></p>
+      <p><span class="en">Focused on in-vehicle security.</span><span class="ko">차량 보안을 중심으로 교육을 받았습니다.</span></p>
+    </li>
+    <li class="item" id="whs" data-lane="experience" data-from="2025-03" data-to="2025-09" data-en="WhiteHat School" data-ko="화이트햇 스쿨">
+      <h3 class="title"><span class="en">WhiteHat School, 3rd cohort</span><span class="ko">화이트햇 스쿨 3기</span></h3>
+      <p class="when"><span class="en">Mar 2025 – Sep 2025</span><span class="ko">2025.03 – 2025.09</span></p>
+      <p><span class="en">Security leader training program, KITRI</span><span class="ko">한국정보기술연구원(KITRI) 보안 리더 양성 프로그램</span></p>
+      <p><span class="en">Completed intensive coursework in network security, system hardening, digital forensics, reverse engineering, and cybersecurity ethics.</span><span class="ko">네트워크 보안, 시스템 하드닝, 디지털 포렌식, 리버스 엔지니어링, 사이버보안 윤리 집중 교육을 수료했습니다.</span></p>
+    </li>
+    <li class="item" id="csos" data-lane="experience" data-from="2024-02" data-to="2025-08" data-en="CSOS Lab, intern" data-ko="CSOS Lab 연구 인턴">
+      <h3 class="title"><span class="en">Computer Security and Operating System (CSOS) Lab, Dankook University</span><span class="ko">단국대학교 컴퓨터 보안 및 운영체제 연구실(CSOS Lab)</span></h3>
+      <p class="when"><span class="en">Feb 2024 – Aug 2025</span><span class="ko">2024.02 – 2025.08</span></p>
+      <p><span class="en">Undergraduate research intern</span><span class="ko">학부 연구 인턴</span></p>
+      <p><span class="en">Researched machine learning methods for detecting malicious Android applications, and assisted in developing forensic methods for file carving and IVI system analysis.</span><span class="ko">머신러닝을 이용한 Android 악성 앱 탐지를 연구하고, 파일 카빙과 IVI 시스템 분석을 위한 포렌식 기법 개발을 지원했습니다.</span></p>
+    </li>
+    <li class="item" id="hanbit" data-lane="experience" data-from="2022-03" data-to="2022-11" data-en="Hanbit Unit, UNMISS" data-ko="한빛부대, UNMISS">
+      <h3 class="title"><span class="en">Hanbit Unit, 15th contingent, UN Mission in South Sudan (UNMISS)</span><span class="ko">한빛부대 15진, 유엔 남수단 임무단(UNMISS)</span></h3>
+      <p class="when"><span class="en">Mar 2022 – Nov 2022</span><span class="ko">2022.03 – 2022.11</span></p>
+      <p><span class="en">Network and IT specialist, Republic of Korea Army (military service)</span><span class="ko">네트워크·IT 담당, 대한민국 육군 (군 복무)</span></p>
+      <p><span class="en">Supported communication systems in a mission-critical environment.</span><span class="ko">임무 수행에 필수적인 통신 시스템을 지원했습니다.</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="education">
+  <h2><span class="en">Education</span><span class="ko">학력</span></h2>
+  <ul class="list">
+    <li class="item" id="korea-univ" data-lane="education" data-from="2026-03" data-to="now" data-en="Korea University, M.S." data-ko="고려대학교 석사과정">
+      <h3 class="title"><span class="en">Korea University</span><span class="ko">고려대학교</span></h3>
+      <p class="when"><span class="en">Mar 2026 – present</span><span class="ko">2026.03 – 현재</span></p>
+      <p><span class="en">M.S. student, School of Cybersecurity. Seoul, Korea</span><span class="ko">정보보호대학원 석사과정, 서울</span></p>
+    </li>
+    <li class="item" id="dankook" data-lane="education" data-from="2020-03" data-to="2026-02" data-en="Dankook University, B.S." data-ko="단국대학교 학사">
+      <h3 class="title"><span class="en">Dankook University</span><span class="ko">단국대학교</span></h3>
+      <p class="when"><span class="en">Mar 2020 – Feb 2026</span><span class="ko">2020.03 – 2026.02</span></p>
+      <p><span class="en">B.S. in Software Science, Department of Software Science. Yongin, Korea</span><span class="ko">소프트웨어학과 학사, 용인</span></p>
+      <p><span class="en">Advisor: Seong-je Cho. GPA: 3.83 / 4.5</span><span class="ko">지도교수: 조성제. 학점: 3.83 / 4.5</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="projects">
+  <h2><span class="en">Projects</span><span class="ko">프로젝트</span></h2>
+  <ul class="list">
+    <li class="item" id="prj-llm" data-lane="project" data-from="2025-03" data-to="2025-11" data-en="Malicious file detection with LLMs" data-ko="LLM 기반 악성 파일 탐지">
+      <h3 class="title"><span class="en">Malicious File Detection Using Large Language Models</span><span class="ko">대규모 언어 모델(LLM)을 활용한 악성 파일 탐지</span></h3>
+      <p class="when"><span class="en">Mar 2025 – Nov 2025</span><span class="ko">2025.03 – 2025.11</span></p>
+      <p><span class="en">Project manager, Dankook University</span><span class="ko">프로젝트 매니저, 단국대학교</span></p>
+    </li>
+    <li class="item" id="prj-avante" data-lane="project" data-from="2025-07" data-to="2025-08" data-en="Forensic tool for Hyundai Avante" data-ko="현대 아반떼 포렌식 도구">
+      <h3 class="title"><span class="en">Automatic Analysis Digital Forensic Tool for Hyundai Avante (CN7)</span><span class="ko">현대 아반떼(CN7) 디지털 포렌식 자동 분석 도구</span></h3>
+      <p class="when"><span class="en">Jul 2025 – Aug 2025</span><span class="ko">2025.07 – 2025.08</span></p>
+      <p><span class="en">Log data analysis, CSOS Lab</span><span class="ko">로그 데이터 분석, CSOS Lab</span></p>
+    </li>
+    <li class="item" id="prj-server" data-lane="project" data-from="2025-05" data-to="2025-08" data-en="Rebuilding confiscated servers" data-ko="압수 불법 서버 재구축">
+      <h3 class="title"><span class="en">Investigating Methods for Rebuilding Confiscated Illegal Servers</span><span class="ko">압수된 불법 서버의 재구축 방안 조사</span></h3>
+      <p class="when"><span class="en">May 2025 – Aug 2025</span><span class="ko">2025.05 – 2025.08</span></p>
+      <p><span class="en">Co-leader, WhiteHat School (KITRI)</span><span class="ko">공동 리더, 화이트햇 스쿨(KITRI)</span></p>
+    </li>
+    <li class="item" id="prj-timestamp" data-lane="project" data-from="2024-12" data-to="2025-03" data-en="Timestamp manipulation detection" data-ko="타임스탬프 조작 탐지">
+      <h3 class="title"><span class="en">Timestamp Manipulation Detection Process Development</span><span class="ko">타임스탬프 조작 탐지 프로세스 개발</span></h3>
+      <p class="when"><span class="en">Dec 2024 – Mar 2025</span><span class="ko">2024.12 – 2025.03</span></p>
+      <p><span class="en">CSOS Lab, Dankook University</span><span class="ko">단국대학교 CSOS Lab</span></p>
+      <p><span class="en">Developed a user behavior logging mechanism on Android systems to capture and analyze interactions.</span><span class="ko">Android 시스템에서 사용자 상호작용을 수집하고 분석하는 행위 로깅 메커니즘을 개발했습니다.</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="awards">
+  <h2><span class="en">Awards</span><span class="ko">수상</span></h2>
+  <ul class="list">
+    <li class="item" data-award="best-paper">
+      <h3 class="title"><span class="en">Best Paper Award, WDSC 2025</span><span class="ko">최우수논문상, WDSC 2025</span></h3>
+      <p class="when">2025</p>
+      <p><span class="en">Android Malware Detection using Co-occurrence Graphs of APIs and Louvain Method for Community Detection</span><span class="ko">API들의 동시 출현 그래프와 커뮤니티 구성용 Louvain 방법을 활용한 안드로이드 악성 앱 탐지</span></p>
+      <p class="refs"><a class="tag" href="#C4">C4</a></p>
+    </li>
+    <li class="item" data-award="best-paper">
+      <h3 class="title"><span class="en">Best Paper Award, WDSC 2024</span><span class="ko">최우수논문상, WDSC 2024</span></h3>
+      <p class="when">2024</p>
+      <p><span class="en">A Hierarchical Clustering Hybrid Model for the Sustainability of Android Malicious Application Detection</span><span class="ko">계층적 클러스터링 하이브리드 모델의 활용을 통한 지속가능한 안드로이드 악성 앱 탐지 기법</span></p>
+      <p class="refs"><a class="tag" href="#C2">C2</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="block" id="skills">
+  <h2><span class="en">Skills</span><span class="ko">기술</span></h2>
+  <dl class="skills">
+    <dt><span class="en">Forensic and network tools</span><span class="ko">포렌식·네트워크 도구</span></dt>
+    <dd>FTK Imager, Autopsy, Wireshark</dd>
+    <dt><span class="en">Programming</span><span class="ko">프로그래밍</span></dt>
+    <dd>Python, C/C++</dd>
+    <dt><span class="en">Languages</span><span class="ko">언어</span></dt>
+    <dd><span class="en">Korean, English, Chinese</span><span class="ko">한국어, 영어, 중국어</span></dd>
+  </dl>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="en">Seungmin Lee</span><span class="ko">이승민</span></p>
+    <ul class="links">
+      <li><a href="mailto:dfrcwanyi@korea.ac.kr"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>dfrcwanyi@korea.ac.kr</a></li>
+      <li><a href="tel:+821065749080"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span class="en">+82 10-6574-9080</span><span class="ko">010-6574-9080</span></a></li>
+      <li><a href="https://www.linkedin.com/in/%EC%8A%B9%EB%AF%BC-%EC%9D%B4-41b42637b/"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0008-2547-8410"><svg class="icon" aria-hidden="true"><use href="#icon-orcid"/></svg>ORCID</a></li>
+      <li><a href="https://wanyibus.tistory.com/"><svg class="icon" aria-hidden="true"><use href="#icon-blog"/></svg><span class="en">Blog</span><span class="ko">블로그</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
